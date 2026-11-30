@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Prabal Dwivedi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* DARK THEME OVERRIDES FOR THIS PAGE ONLY */
+        body {
+            background-color: #0d1117; /* Dark background from the video */
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            box-sizing: border-box;
+        }
+        .logo { font-size: 24px; font-weight: 800; color: #fff; }
+        .logo span { color: #3B82F6; }
+        .nav-links { list-style: none; display: flex; gap: 35px; margin: 0; padding: 0;}
+        .nav-links a { text-decoration: none; color: #8b949e; font-weight: 600; font-size: 15px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+        .btn-cv { text-decoration: none; background: #fff; color: #000; padding: 12px 24px; border-radius: 50px; font-size: 14px; font-weight: 700; transition: 0.3s; }
+        .btn-cv:hover { transform: translateY(-2px); box-shadow: 0 0 15px rgba(255,255,255,0.3); }
+        .hamburger { display: none; font-size: 24px; cursor: pointer; color: #fff; }
+
+        /* Header Section */
+        .doors-section {
+            padding: 150px 8% 50px;
+            text-align: center;
+            min-height: 100vh;
+        }
+        .doors-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(to right, #fff, #8b949e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* The Doors Container */
+        .doors-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            perspective: 1000px;
+        }
+
+        /* Individual Door Styling */
+        .door-wrapper {
+            position: relative;
+            width: 180px;
+            height: 350px;
+            cursor: pointer;
+        }
+
+        .door {
+            width: 100%;
+            height: 100%;
+            border-radius: 90px 90px 0 0;
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: left center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+            box-sizing: border-box;
+        }
+
+        /* Hover effect to open the door */
+        .door-wrapper:hover .door {
+            transform: rotateY(-40deg);
+            box-shadow: 20px 0 40px rgba(0,0,0,0.6);
+        }
+
+        /* Door Colors matching the video */
+        .door-blue { background: linear-gradient(135deg, #2563EB, #1e3a8a); }
+        .door-purple { background: linear-gradient(135deg, #7C3AED, #4c1d95); }
+        .door-green { background: linear-gradient(135deg, #10B981, #064e3b); }
+        .door-orange { background: linear-gradient(135deg, #F59E0B, #78350f); }
+
+        /* Door Details (Gold plate and handle) */
+        .door-plate {
+            background: #FCD34D;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .door-handle {
+            width: 15px;
+            height: 15px;
+            background: #FCD34D;
+            border-radius: 50%;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .door-handle::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 25px;
+            background: #FCD34D;
+            top: 15px;
+            left: 4px;
+            border-radius: 3px;
+        }
+
+        /* Text inside the door */
+        .door-content {
+            text-align: center;
+            padding: 0 20px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .door-content i { font-size: 30px; margin-bottom: 10px; color: #fff; }
+        .door-content h3 { font-size: 16px; margin: 0; color: #fff; line-height: 1.4; }
+
+        /* Hidden Project Modal Area */
+        .project-display {
+            display: none; /* Hidden by default */
+            padding: 50px 8%;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .project-display.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #8b949e;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .back-btn:hover { color: #fff; }
+
+        /* Project Cards inside the modal */
+        .project-card-dark {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .project-card-dark i { font-size: 50px; color: #3B82F6; }
+        .project-info-dark h3 { font-size: 24px; margin: 0 0 10px 0; }
+        .project-info-dark p { color: #8b949e; line-height: 1.6; margin: 0; }
+
+        /* Timeline Section (My Story) */
+        .timeline-section {
+            padding: 100px 8%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline-title { font-size: 40px; font-weight: 800; margin-bottom: 50px; }
+        .timeline-year { font-size: 80px; font-weight: 800; color: #1f2937; position: absolute; right: 10%; margin-top: -20px; z-index: 0;}
+        
+        .timeline-container {
+            border-left: 2px solid rgba(255,255,255,0.1);
+            padding-left: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .timeline-item-dark {
+            position: relative;
+            margin-bottom: 50px;
+        }
+        .timeline-item-dark::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10B981;
+            box-shadow: 0 0 10px #10B981;
+        }
+        .timeline-item-dark h4 { font-size: 20px; margin: 0 0 5px 0; color: #fff; }
+        .timeline-item-dark .date { font-size: 14px; color: #10B981; font-weight: 600; margin-bottom: 10px; display: block; }
+        .timeline-item-dark p { color: #8b949e; font-size: 15px; line-height: 1.6; margin: 0; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links {
+                position: fixed; top: 80px; left: -100%; width: 100%; height: calc(100vh - 80px);
+                background: #0d1117; flex-direction: column; align-items: center; justify-content: center; transition: 0.4s ease;
+            }
+            .nav-links.active { left: 0; }
+            .doors-title { font-size: 36px; }
+            .door-wrapper { width: 140px; height: 280px; }
+            .project-card-dark { flex-direction: column; text-align: center; }
+            .timeline-year { font-size: 50px; right: 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Prabal<span>.</span></div>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About & Skills</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="assets/Prabal_CV.pdf" download class="btn-cv">Download CV</a>
+    </nav>
+
+    <!-- THE DOORS SECTION -->
+    <section class="doors-section" id="doors-view">
+        <h2 class="doors-title" data-aos="fade-up">Magic happens behind the doors</h2>
+        
+        <div class="doors-container">
+            <!-- Door 1 -->
+            <div class="door-wrapper" onclick="openProject('data-analytics')" data-aos="fade-up" data-aos-delay="100">
+                <div class="door door-blue">
+                    <div class="door-plate">Data</div>
+                    <div class="door-handle"></div>
+                    <div class="door-content">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Data Analytics & Visualization</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Door 2 -->
+            <div class="door-wrapper" onclick="openProject('business-strategy')" data-aos="fade-up" data-aos-delay="200">
+                <div class="door door-purple">
+                    <div class="door-plate">Strategy</div>
+                    <div class="door-handle"></div>
+                    <div class="door-content">
+                        <i class="fas fa-chess"></i>
+                        <h3>Business Strategy</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Door 3 -->
+            <div class="door-wrapper" onclick="openProject('marketing')" data-aos="fade-up" data-aos-delay="300">
+                <div class="door door-green">
+                    <div class="door-plate">Marketing</div>
+                    <div class="door-handle"></div>
+                    <div class="door-content">
+                        <i class="fas fa-bullhorn"></i>
+                        <h3>Marketing Insights</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Door 4 -->
+            <div class="door-wrapper" onclick="openProject('financial')" data-aos="fade-up" data-aos-delay="400">
+                <div class="door door-orange">
+                    <div class="door-plate">Finance</div>
+                    <div class="door-handle"></div>
+                    <div class="door-content">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h3>Financial Modeling</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIDDEN PROJECT DISPLAY AREA -->
+    <section class="project-display" id="project-view">
+        <div class="back-btn" onclick="closeProject()">
+            <i class="fas fa-arrow-left"></i> Back to the doors
+        </div>
+        
+        <!-- This div will have its content replaced by JavaScript -->
+        <div id="project-content"></div>
+    </section>
+
+    <!-- MY STORY / TIMELINE SECTION -->
+    <section class="timeline-section" data-aos="fade-up">
+        <h2 class="timeline-title">Let's go back in time.</h2>
+        <div class="timeline-year">2024</div>
+        
+        <div class="timeline-container">
+            <div class="timeline-item-dark">
+                <span class="date">2026 - 2028</span>
+                <h4>MBA</h4>
+                <p>Lovely Professional University</p>
+            </div>
+            <div class="timeline-item-dark">
+                <span class="date">2025</span>
+                <h4>PGDMM</h4>
+                <p>Panjab University</p>
+            </div>
+            <div class="timeline-item-dark">
+                <span class="date">2021 - 2024</span>
+                <h4>BBA</h4>
+                <p>Chitkara University (9.52 CGPA)</p>
+            </div>
+            <div class="timeline-item-dark">
+                <span class="date">2023 - 2024</span>
+                <h4>Internship</h4>
+                <p>Nike</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #090c12; padding: 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+        <p style="color: #8b949e; font-size: 14px; margin: 0;">&copy; 2024 Prabal Dwivedi. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Mobile Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Project Data
+        const projects = {
+            'data-analytics': `
+                <h2 style="font-size: 32px; margin-bottom: 20px;">Data Analytics & Visualization</h2>
+                <div class="project-card-dark">
+                    <i class="fas fa-chart-pie"></i>
+                    <div class="project-info-dark">
+                        <h3>Retail Sales Dashboard</h3>
+                        <p>Created an interactive Power BI dashboard to track retail sales, inventory turnover, and regional performance, saving 10+ hours of manual reporting per week.</p>
+                    </div>
+                </div>
+                <div class="project-card-dark">
+                    <i class="fas fa-file-excel"></i>
+                    <div class="project-info-dark">
+                        <h3>Customer Churn Analysis</h3>
+                        <p>Used Advanced Excel and statistical modeling to analyze customer data, identify churn patterns, and provide actionable insights to improve retention.</p>
+                    </div>
+                </div>
+            `,
+            'business-strategy': `
+                <h2 style="font-size: 32px; margin-bottom: 20px;">Business Strategy</h2>
+                <div class="project-card-dark">
+                    <i class="fas fa-briefcase"></i>
+                    <div class="project-info-dark">
+                        <h3>Market Trend Report</h3>
+                        <p>Conducted a comprehensive analysis of market trends and competitor strategies to provide data-backed recommendations for business growth.</p>
+                    </div>
+                </div>
+            `,
+            'marketing': `
+                <h2 style="font-size: 32px; margin-bottom: 20px;">Marketing Insights</h2>
+                <div class="project-card-dark">
+                    <i class="fas fa-bullseye"></i>
+                    <div class="project-info-dark">
+                        <h3>Campaign Performance Analysis</h3>
+                        <p>Analyzed digital marketing campaigns using Excel and Power BI to track ROI, CTR, and conversion rates, optimizing ad spend.</p>
+                    </div>
+                </div>
+            `,
+            'financial': `
+                <h2 style="font-size: 32px; margin-bottom: 20px;">Financial Modeling</h2>
+                <div class="project-card-dark">
+                    <i class="fas fa-coins"></i>
+                    <div class="project-info-dark">
+                        <h3>Revenue Projection Model</h3>
+                        <p>Built a dynamic Excel model to forecast revenue and operational costs for a hypothetical startup, incorporating various growth scenarios.</p>
+                    </div>
+                </div>
+            `
+        };
+
+        // Function to open a project door
+        function openProject(category) {
+            // Hide doors, show projects
+            document.getElementById('doors-view').style.display = 'none';
+            document.getElementById('project-view').classList.add('active');
+            
+            // Insert the specific content
+            document.getElementById('project-content').innerHTML = projects[category];
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Function to close projects and go back to doors
+        function closeProject() {
+            document.getElementById('doors-view').style.display = 'block';
+            document.getElementById('project-view').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
